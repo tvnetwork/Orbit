@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Link, useLocation, Navigate } from 'react-router-dom';
 import ScrollToTop from './components/ScrollToTop';
 import TranslationPrompt from './components/TranslationPrompt';
 import { onAuthStateChanged, User as FirebaseUser } from 'firebase/auth';
@@ -494,6 +494,7 @@ const Community = React.lazy(() => import('./pages/Community'));
 const Contact = React.lazy(() => import('./pages/Contact'));
 const Privacy = React.lazy(() => import('./pages/Privacy'));
 const Terms = React.lazy(() => import('./pages/Terms'));
+const Billing = React.lazy(() => import('./pages/Billing'));
 
 const AnimatedRoutes = () => {
   const location = useLocation();
@@ -505,8 +506,8 @@ const AnimatedRoutes = () => {
           {/* Replit-style /~ user home & workspace routing */}
           <Route path="/~" element={<Navigate to="/dashboard" replace />} />
           <Route path="/~/:username" element={<PageTransition><PublicProfile /></PageTransition>} />
-          <Route path="/pricing" element={<PageTransition><Wallet /></PageTransition>} />
-          <Route path="/billing" element={<PageTransition><Wallet /></PageTransition>} />
+          <Route path="/pricing" element={<PageTransition><Billing /></PageTransition>} />
+          <Route path="/billing" element={<PageTransition><Billing /></PageTransition>} />
           <Route path="/freelancers" element={<PageTransition><Freelancers /></PageTransition>} />
           <Route path="/freelancer/:id" element={<PageTransition><FreelancerProfile /></PageTransition>} />
           <Route path="/jobs" element={<PageTransition><Jobs /></PageTransition>} />
