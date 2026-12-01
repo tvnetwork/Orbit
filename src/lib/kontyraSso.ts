@@ -307,18 +307,22 @@ export async function handleKontyraSSOCallback(): Promise<KontyraSSOUser | null>
     }
   }
 
-  // Query master profile from Kontyra Accounts if token is present
+  // Query master profile from Kontyra Accounts if token is present and not expired
   let masterProfile: any = null;
   const rawToken = tokenParam || localStorage.getItem(KONTYRA_TOKEN_KEY);
   if (rawToken) {
-    try {
-      const res = await fetch("https://accounts.kontyra.name.ng/api/oauth/userinfo", {
-        headers: { Authorization: `Bearer ${rawToken}` },
-      });
-      if (res.ok) {
-        masterProfile = await res.json();
-      }
-    } catch {}
+    const tokenPayload = decodeJwtPayload(rawToken);
+    const isExpired = tokenPayload?.exp && tokenPayload.exp * 1000 < Date.now();
+    if (!isExpired) {
+      try {
+        const res = await fetch("https://accounts.kontyra.name.ng/api/oauth/userinfo", {
+          headers: { Authorization: `Bearer ${rawToken}` },
+        });
+        if (res.ok) {
+          masterProfile = await res.json();
+        }
+      } catch {}
+    }
   }
 
   const finalUid = canonicalUid;
