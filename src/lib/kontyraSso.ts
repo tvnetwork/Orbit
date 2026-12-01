@@ -362,8 +362,14 @@ export async function handleKontyraSSOCallback(): Promise<KontyraSSOUser | null>
     const existingSnap = await getDoc(userDocRef);
 
     if (existingSnap.exists()) {
-      // Existing profile found: only link SSO and touch lastActive (do not auto-overwrite profile fields)
+      // Existing profile found: link SSO, sync master profile, and touch lastActive
       const updatePayload: Record<string, any> = {
+        displayName: finalName,
+        photoURL: finalPhoto,
+        username: finalUsername,
+        professionalTitle: finalHeadline,
+        bio: finalBio,
+        websiteUrl: finalWebsite,
         lastActive: serverTimestamp(),
         kontyraSsoUid: resolvedUid || finalUid,
         isKontyraLinked: true,
