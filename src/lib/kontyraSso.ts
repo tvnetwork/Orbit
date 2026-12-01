@@ -102,10 +102,13 @@ export async function ensureFirebaseAuth(): Promise<void> {
   if (auth.currentUser) return;
   try {
     const storedToken = localStorage.getItem(KONTYRA_TOKEN_KEY);
-    if (storedToken && isProjectCustomToken(storedToken)) {
+    if (!storedToken) return;
+    if (sessionStorage.getItem('kontyra_fb_token_invalid') === storedToken) return;
+    if (isProjectCustomToken(storedToken)) {
       try {
         await signInWithCustomToken(auth, storedToken);
       } catch (err: any) {
+        sessionStorage.setItem('kontyra_fb_token_invalid', storedToken);
         // Silently capture invalid token without triggering repeated retries
         console.info("Stored custom token cannot be exchanged with this Firebase project; continuing with session:", err?.code || err?.message);
       }
